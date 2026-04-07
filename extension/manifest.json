@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "IPL Arb Relay",
+  "version": "1.1",
+  "description": "Relays Stake.com IPL odds to local arb bot",
+  "permissions": [],
+  "host_permissions": [
+    "http://localhost:8899/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://stake.com/*",
+        "*://*.stake.com/*",
+        "*://stake3017.com/*",
+        "*://*.stake3017.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
